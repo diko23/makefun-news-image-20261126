@@ -41,8 +41,6 @@ function main() {
 
   fs.mkdirSync(outputDir, { recursive: true, mode: 0o755 });
   fs.writeFileSync(targetPath, payload, { mode: 0o644 });
-  fs.chmodSync(outputDir, 0o755);
-  fs.chmodSync(targetPath, 0o644);
 
   const written = fs.readFileSync(targetPath);
   validatePng(written, targetPath);
